@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Workflows — Julian Kreth</title>
+    <meta
+      name="description"
+      content="Paste a link to a fieldnote. Get the workflow behind it. Unpublished draft."
+    />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="theme-color" content="#F5F5F0" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3EJK%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:opsz,wght@14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/tokens.css" />
+    <link rel="stylesheet" href="/styles.css?v=67" />
+    <link rel="stylesheet" href="/workflows/workflows.css?v=1" />
+  </head>
+  <body class="wf-page">
+    <div class="wf-wrap" data-shell>
+      <header class="wf-nav">
+        <div class="wf-nav__start">
+          <a class="wf-brand" href="/">
+            <img src="/assets/avatar.avif" alt="" width="28" height="28" />
+            <span>Julian <span class="wf-brand__dim">Kreth</span></span>
+          </a>
+          <span class="wf-draft">Draft</span>
+        </div>
+        <a class="wf-find" href="https://x.com/herdingbots" target="_blank" rel="noreferrer">
+          Find me on X
+        </a>
+      </header>
+
+      <div data-landing>
+        <div class="wf-fan" aria-label="Recent workflows">
+          <button
+            class="wf-card wf-card--l"
+            type="button"
+            data-fill="https://kreth.work/notes/agentic-engineering/"
+            aria-pressed="false"
+            aria-label="Use the Agentic Engineering link"
+          >
+            <span class="wf-badge">Sep 9</span>
+            <span class="wf-collage" aria-hidden="true">
+              <span class="wf-collage__sheet wf-collage__sheet--back"><span>Screenshot</span></span>
+              <span class="wf-collage__sheet wf-collage__sheet--mid"><span>Visual plan</span></span>
+              <span class="wf-collage__sheet wf-collage__sheet--front"><span>Scrape</span></span>
+            </span>
+            <span class="wf-card__foot">
+              <span class="wf-card__title">Agentic Engineering</span>
+              <span class="wf-card__kicker">Open skills, then proof</span>
+            </span>
+          </button>
+
+          <button
+            class="wf-card wf-card--r"
+            type="button"
+            data-fill="https://kreth.work/notes/how-we-improved-our-ai-agent-in-slack-by-making-it-dumber/"
+            aria-pressed="false"
+            aria-label="Use the dumber Slack agent link"
+          >
+            <span class="wf-badge">Jul 3</span>
+            <span class="wf-route" aria-hidden="true">
+              <span class="wf-route__row">
+                <span>Slack</span>
+                <span class="wf-route__arrow" aria-hidden="true">→</span>
+                <span class="wf-route__main">Index</span>
+              </span>
+              <span class="wf-route__fork">
+                <span>Serve</span>
+                <span>Send</span>
+              </span>
+            </span>
+            <span class="wf-card__foot">
+              <span class="wf-card__title">A dumber Slack agent</span>
+              <span class="wf-card__kicker">Index, route, never create</span>
+            </span>
+          </button>
+        </div>
+
+        <section class="wf-hero">
+          <h1>You read the post.<br /><em>Now get the workflow.</em></h1>
+          <p class="wf-hero__sub">
+            Paste a link to the fieldnote.<br />
+            Get the steps behind it.
+          </p>
+
+          <form class="wf-paste" data-form autocomplete="off" novalidate>
+            <span class="wf-paste__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M10 13a5 5 0 0 0 7.07.07l1.41-1.41a5 5 0 0 0-7.07-7.07L10.5 5.5" />
+                <path d="M14 11a5 5 0 0 0-7.07-.07L5.5 12.34a5 5 0 0 0 7.07 7.07L13.5 18.5" />
+              </svg>
+            </span>
+            <label class="wf-sr" for="wf-link">Link to a fieldnote</label>
+            <input
+              id="wf-link"
+              type="url"
+              inputmode="url"
+              placeholder="Paste the link to the fieldnote…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button class="btn btn--primary wf-submit" type="submit">Get the workflow</button>
+          </form>
+          <p class="wf-msg" data-msg role="status"></p>
+        </section>
+
+        <section class="wf-how" data-how aria-labelledby="how-title">
+          <h2 id="how-title">How <em>it works.</em></h2>
+          <div class="wf-dots" role="tablist" aria-label="Steps">
+            <button type="button" role="tab" id="wf-tab-0" aria-selected="false" aria-controls="wf-panel" data-step="0">
+              <span class="wf-sr">Copy the link</span>
+            </button>
+            <button type="button" role="tab" id="wf-tab-1" aria-selected="true" aria-controls="wf-panel" data-step="1">
+              <span class="wf-sr">Paste it here</span>
+            </button>
+            <button type="button" role="tab" id="wf-tab-2" aria-selected="false" aria-controls="wf-panel" data-step="2">
+              <span class="wf-sr">Follow to unlock</span>
+            </button>
+          </div>
+          <div id="wf-panel" role="tabpanel" aria-labelledby="wf-tab-1">
+            <h3 data-step-title>Paste it here</h3>
+            <p data-step-text>Drop the fieldnote link in the box and hit Get the workflow.</p>
+          </div>
+          <div class="wf-stage" aria-hidden="true">
+            <div class="wf-scene" data-scene="0">
+              <div class="wf-mock">
+                <div class="wf-mock__who">
+                  <img src="/assets/avatar.avif" alt="" width="32" height="32" />
+                  <div>
+                    <b>Julian Kreth</b>
+                    <span>@herdingbots</span>
+                  </div>
+                </div>
+                <p>Here&rsquo;s the workflow.</p>
+                <div class="wf-toast">Link copied</div>
+              </div>
+            </div>
+            <div class="wf-scene is-on" data-scene="1">
+              <div class="wf-mock wf-mock--paste">
+                <span>agentic-engineering</span>
+                <b>Get the workflow</b>
+              </div>
+            </div>
+            <div class="wf-scene" data-scene="2">
+              <div class="wf-mock wf-mock--gate">
+                <p>Follow <em>to unlock</em></p>
+                <span class="wf-mock__btn wf-mock__btn--solid">Follow on X</span>
+                <span class="wf-mock__btn">I&rsquo;ve followed</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div data-resource hidden>
+        <article class="wf-grid">
+          <div class="wf-main">
+            <p class="wf-tag">Workflow unlocked</p>
+            <h1 data-r-title></h1>
+            <p class="wf-lead" data-r-summary></p>
+            <p class="wf-meta" data-r-meta></p>
+            <a class="wf-note-link" data-r-note href="">Read the fieldnote</a>
+
+            <div class="wf-actions">
+              <button class="btn btn--primary" type="button" data-dl="skill">Download skill</button>
+              <button class="btn" type="button" data-dl="notes">Download .md</button>
+            </div>
+
+            <section class="wf-skill" aria-labelledby="skill-title">
+              <h2 id="skill-title">Using <em>the skill?</em></h2>
+              <ol>
+                <li>Download the skill and add it in Claude: <b>Settings → Capabilities → Skills → Upload</b>.</li>
+                <li>Open a new chat and paste the request below.</li>
+                <li>It walks the steps and tells you which file to write before you edit anything.</li>
+              </ol>
+              <div class="wf-req" data-r-request></div>
+              <div class="wf-req__foot">
+                <button class="btn" type="button" data-copy>Copy request</button>
+              </div>
+            </section>
+
+            <ol class="wf-steps" data-r-steps></ol>
+
+            <button class="wf-back" type="button" data-back>← Paste another link</button>
+          </div>
+
+          <aside class="wf-aside">
+            <div class="wf-result">
+              <div class="wf-result__media" data-r-media></div>
+              <div class="wf-result__cap">
+                <b data-r-label></b>
+                <span data-r-specs></span>
+              </div>
+            </div>
+          </aside>
+        </article>
+      </div>
+
+      <footer class="wf-foot">
+        <span>By</span>
+        <img src="/assets/avatar.avif" alt="" width="18" height="18" />
+        <b>Julian Kreth</b>
+      </footer>
+    </div>
+
+    <div class="wf-overlay" data-gate hidden>
+      <div
+        class="wf-gate"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="gateTitle"
+        data-gate-panel
+      >
+        <button class="wf-close" type="button" data-close aria-label="Close">✕</button>
+        <div class="wf-gate__avatar">
+          <img src="/assets/avatar.avif" alt="" width="64" height="64" />
+          <span class="wf-gate__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+          </span>
+        </div>
+        <h2 id="gateTitle">Follow along<br /><em>to open it.</em></h2>
+        <p class="wf-gate__sub">
+          Follow <b>@herdingbots</b> on X,<br />
+          then come back and open the workflow.
+        </p>
+        <div class="wf-gate__rows">
+          <div class="wf-gate__row">
+            <span class="wf-gate__n">01</span>
+            <a
+              class="btn btn--primary"
+              id="followBtn"
+              href="https://x.com/intent/follow?screen_name=herdingbots"
+              target="_blank"
+              rel="noreferrer"
+              data-follow
+            >Follow on X</a>
+          </div>
+          <div class="wf-gate__row">
+            <span class="wf-gate__n">02</span>
+            <button class="btn wf-confirm" type="button" data-confirm aria-disabled="true">
+              <span>I&rsquo;ve followed</span>
+              <span class="wf-count" data-count hidden></span>
+            </button>
+          </div>
+        </div>
+        <p class="wf-hint" data-hint role="status"></p>
+      </div>
+    </div>
+
+    <script src="/workflows/workflows.js?v=1"></script>
+  </body>
+</html>

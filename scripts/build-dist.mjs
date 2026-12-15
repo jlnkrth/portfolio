@@ -56,6 +56,7 @@ const ROOT_DIRS = [
   "rabbit-hole",
   "social",
   "studio",
+  "workflows",
 ];
 
 const SKIP_NAMES = new Set([

@@ -65,9 +65,47 @@ export default {
       }
     }
 
+    // Unpublished workflow page. Public hosts 404. Admin, localhost, and
+    // preview hosts can still open /workflows/.
+    if (isWorkflowDraft(url.pathname)) {
+      if (!canPreviewWorkflowDraft(host, onAdminHost)) {
+        return new Response("Not found", {
+          status: 404,
+          headers: {
+            "content-type": "text/plain; charset=utf-8",
+            "x-robots-tag": "noindex, nofollow",
+            "cache-control": "no-store",
+          },
+        });
+      }
+      const res = await serveAsset(env, url, url.pathname);
+      const headers = new Headers(res.headers);
+      headers.set("X-Robots-Tag", "noindex, nofollow");
+      headers.set("Cache-Control", "no-store");
+      return new Response(res.body, { status: res.status, headers });
+    }
+
     return serveAsset(env, url, url.pathname);
   },
 };
+
+export function isWorkflowDraft(pathname) {
+  const path = String(pathname || "").toLowerCase();
+  return path === "/workflows" || path.startsWith("/workflows/");
+}
+
+// Production is kreth.work and the bare workers.dev hostname
+// (kreth-work.<account>.workers.dev). Preview aliases prefix that name.
+export function canPreviewWorkflowDraft(host, onAdminHost) {
+  if (onAdminHost) return true;
+  if (host === "localhost" || host === "127.0.0.1") return true;
+  if (host.endsWith(".workers-preview.dev")) return true;
+  if (host.endsWith(".workers.dev")) {
+    const first = host.split(".")[0];
+    return first !== "kreth-work";
+  }
+  return false;
+}
 
 function assetRequest(origin, pathname, search = "") {
   return new Request(new URL(pathname + search, origin));
