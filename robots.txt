@@ -5,5 +5,6 @@ Disallow: /components.html
 Disallow: /notes/_templates/
 Disallow: /social/
 Disallow: /studio/
+Disallow: /workflows/
 
 Sitemap: https://kreth.work/sitemap.xml
